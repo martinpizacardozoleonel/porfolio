@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Martín Piza Cardozo | Técnico en Informática</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --accent-color: #38bdf8; /* Cyan */
+            --accent-purple: #a855f7; /* Violeta */
+            --secondary-color: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita scroll horizontal con los efectos */
+        }
+
+        /* --- Encabezado Dinámico --- */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative; /* Para las partículas de fondo */
+            background: linear-gradient(180deg, rgba(15,23,42,1) 0%, rgba(30,41,59,0.8) 100%);
+            padding: 40px 20px;
+        }
+
+        /* Contenedor para el efecto de partículas */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1; /* Detrás del contenido */
+        }
+
+        /* Contenido del header sobre las partículas */
+        .header-content {
+            z-index: 2;
+            position: relative;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            margin: 10px 0;
+            color: var(--accent-color);
+            text-shadow: 0 0 15px rgba(56,189,248,0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            max-width: 600px;
+            margin: 5px 0;
+        }
+
+        /* --- Contenedor y Secciones --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        h2 {
+            border-left: 4px solid var(--accent-purple);
+            padding-left: 15px;
+            margin-top: 50px;
+            font-size: 2rem;
+            color: var(--text-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+       .card {
+    /* Color de fondo con transparencia (Alpha) */
+    background: rgba(30, 41, 59, 0.7); 
+    
+    /* El efecto de desenfoque de fondo */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Para Safari */
+    
+    padding: 30px;
+    border-radius: 16px;
+    
+    /* Un borde finito que simula el brillo del vidrio */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+    /* Resplandor suave */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    background: rgba(30, 41, 59, 0.85);
+}
+
+        /* Pequeño efecto de resplandor en hover para las cards */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(168,85,247,0.1) 0%, rgba(0,0,0,0) 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-purple);
+            box-shadow: 0 15px 30px rgba(168,85,247,0.2);
+        }
+
+        .tag {
+            background: var(--accent-color);
+            color: #0f172a;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .learning-tag {
+            background: var(--accent-purple);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .skill-item {
+            background: #334155;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent-color);
+        }
+
+        /* --- Footer y Contacto --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--secondary-color);
+            border-top: 1px solid #334155;
+            margin-top: 50px;
+            background-color: rgba(30,41,59,0.5);
+        }
+
+        .contact-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border: 2px solid var(--accent-color);
+            border-radius: 30px;
+            transition: all 0.2s ease;
+        }
+
+        .contact-link:hover {
+            background-color: var(--accent-color);
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(56,189,248,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .profile-pic { width: 150px; height: 150px; }
+            .contact-links { flex-direction: column; gap: 10px; }
+        }
+
+        /* Estilos del Botón Flotante */
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    background: var(--card-bg);
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--accent-color);
+}
+
+/* --- VARIABLES PARA EL MODO CLARO --- */
+body.light-mode {
+    --bg-color: #f8fafc;        /* Gris muy claro */
+    --card-bg: #ffffff;        /* Blanco puro */
+    --text-color: #1e293b;     /* Azul oscuro para el texto */
+    --secondary-color: #64748b; /* Gris para textos secundarios */
+}
+
+/* Ajustes visuales para el modo claro */
+body.light-mode header {
+    background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 100%);
+}
+
+body.light-mode .card {
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .skill-item {
+    background: #e2e8f0;
+}
+
+.terminal-container {
+    background: #000;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    margin-top: 20px;
+    border: 1px solid #333;
+}
+
+.terminal-header {
+    background: #333;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+.terminal-title { color: #bbb; font-size: 0.8rem; margin-left: 10px; }
+
+.terminal-body {
+    padding: 20px;
+    height: 250px;
+    overflow-y: auto;
+    color: #0f0; /* Verde neón */
+    font-size: 0.9rem;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+}
+
+.terminal-input-line {
+    display: flex;
+    padding: 0 20px 20px 20px;
+    background: #000;
+}
+
+.prompt { color: #38bdf8; margin-right: 10px; }
+
+#terminal-input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    outline: none;
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.scramble-text {
+    display: inline-block;
+    font-family: 'Courier New', Courier, monospace; /* Fuente técnica */
+    min-width: 10ch; /* Evita que el ancho cambie mientras saltan las letras */
+    cursor: default;
+}
+
+/* Esto le da profundidad al contenedor de las tarjetas */
+.grid {
+    perspective: 1000px;
+}
+
+.card {
+    /* Agregamos esto para que las transformaciones sean fluidas */
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.1s ease-out; /* Movimiento rápido para que siga al mouse */
+}
+
+/* Un brillo que aparece dentro de la tarjeta al inclinarla */
+.card-glare {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,0.15) 0%, transparent 80%);
+    border-radius: 16px;
+}
+
+
+.card h3 {
+    /* Esto hace que el texto se separe físicamente de la tarjeta al inclinarla */
+    transform: translateZ(50px);
+    display: block;
+}
+
+.card p {
+    transform: translateZ(30px);
+}
+.cv-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--accent-purple) 0%, #7e22ce 100%);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 20px rgba(168, 85, 247, 0.3);
+}
+
+.cv-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(168, 85, 247, 0.5);
+    filter: brightness(1.1);
+}
+
+.cv-button .icon {
+    font-size: 1.4rem;
+}
+
+/* Ajuste para el modo claro */
+body.light-mode .cv-button {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Ventana Modal */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 10000; /* Por encima de todo, incluso del cursor personalizado */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid var(--accent-color);
+    width: 80%;
+    max-width: 900px;
+    border-radius: 16px;
+    position: relative;
+}
+
+.close-modal {
+    color: var(--text-color);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: var(--accent-purple);
+}
+
+iframe {
+    border-radius: 8px;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+    .cv-button {
+        width: 100%;
+        justify-content: center;
+    }
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+    iframe {
+        height: 400px;
+    }
+}
+/* Contenedor de los botones */
+.social-links-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; /* Importante para el punto de Responsive en el celu */
+    margin-top: 30px;
+}
+
+/* Estilo base de los botones tipo cápsula */
+.btn-tech {
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: white;
+    transition: all 0.3s ease-in-out; /* Animación suave */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* EFECTOS DE NEON INDIVIDUALES AL PASAR EL MOUSE (HOVER) */
+
+/* Discord (Morado Neon) */
+.btn-discord:hover {
+    background: #5865F2;
+    box-shadow: 0 0 15px #5865F2, 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05); /* Efecto de elevación y zoom */
+    border-color: #7289DA;
+}
+
+/* WhatsApp (Verde Neon) */
+.btn-whatsapp:hover {
+    background: #25D366;
+    box-shadow: 0 0 15px #25D366, 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    border-color: #34E073;
+}
+
+/* LinkedIn (Azul Neon) */
+.btn-linkedin:hover {
+    background: #0077b5;
+    box-shadow: 0 0 15px #0077b5, 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    border-color: #00A0DC;
+}
+
+/* Instagram (Rosa Neon) */
+.btn-instagram:hover {
+    background: #e1306c;
+    box-shadow: 0 0 15px #e1306c, 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    border-color: #F56040;
+}
+
+/* Mail (Morado General - Usando tu color de acento) */
+.btn-mail:hover {
+    background: var(--accent-purple);
+    box-shadow: 0 0 15px var(--accent-purple), 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    border-color: #B24BF3;
+}
+
+/* Contenedor principal de los botones */
+.social-links-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    /* Activa la perspectiva para el efecto 3D en los hijos */
+    perspective: 1000px;
+}
+
+/* Modificamos los botones actuales (clase .btn-tech) */
+.btn-tech {
+    /* ... mantené tu estilo base (padding, background, border, etc.) ... */
+    
+    /* Agregamos estas propiedades para el 3D */
+    transform-style: preserve-3d;
+    will-change: transform; /* Optimización para animaciones suaves */
+}
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div id="particles-js"></div>
+        <div class="header-content">
+            <img src="IMG-20251022-WA0075.jpg" alt="Martín Leonel Piza Cardozo" class="profile-pic">
+            <h1>Martín Piza Cardozo</h1>
+            <p>Estudiante de 7mo Año - Escuela Técnica N°5| Berazategui</p>
+            <p style="margin-top: 10px; font-weight: bold; color: var(--accent-color);">Desarrollador Futuro de videojuegos</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section id="sobre-mi">
+            <h2>Sobre Mí</h2>
+            <p>
+                Actualmente curso el último año de la secundaria técnica N°5. Me apasiona la programación y entender cómo funcionan los sistemas por dentro. 
+                Tengo experiencia sólida creando aplicaciones de gestión con <b>PHP y MySQL</b>, y en mi tiempo libre investigo el desarrollo 3D con <b>Three.js</b> y el motor <b>Godot</b>. 
+                Soy una persona dedicada, con capacidad de aprendizaje autodidacta y muchas ganas de crear mi propio juegos 3D en el futuro
+            </p>
+
+                <section id="formacion">
+    <h2>Formación Académica</h2>
+    <div class="card acad-card">
+        <div class="acad-header">
+            <h3>Técnico en Informática Profesional y Personal</h3>
+            <span class="tag status-tag">En curso - 7mo Año</span>
+        </div>
+        <p class="school-name">Escuela de Educación Secundaria Técnica N°5 | Berazategui</p>
+        <p class="acad-description">
+            Formación integral en el ciclo superior técnico, enfocada en el diseño, mantenimiento y programación de sistemas. 
+            Actualmente cursando el último año, que incluye la realización de <b>Prácticas Profesionalizantes</b> para aplicar conocimientos en entornos laborales reales.
+        </p>
+        <div class="acad-highlights">
+            <span>🔹 Arquitectura de Sistemas</span>
+            <span>🔹 Redes de Datos</span>
+            <span>🔹 Programación Orientada a Objetos</span>
+        </div>
+    </div>
+</section>
+
+
+        </section>
+
+        <section id="proyectos">
+            <h2>Proyectos Realizados e Investigación</h2>
+            <div class="grid">
+                <div class="card" data-tech="php">
+                    <h3>Sistema de Gestión de Alumnos</h3>
+                    <p>Aplicación CRUD completa para la administración de datos escolares. Manejo de base de datos relacional y lógica de sesiones.</p>
+                    <div style="margin-top: 15px;">
+                        <span class="tag">PHP</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">HTML/CSS</span>
+                    </div>
+                </div>
+
+                <div class="card"data-tech="js">
+                    <h3>Investigación Web 3D</h3>
+                    <p>Explorando Three.js para la creación de espacios interactivos en el navegador, manejo de cámaras y física básica.</p>
+                    <div style="margin-top: 15px;">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag learning-tag">Three.js</span>
+                    </div>
+                </div>
+
+                <div class="card"data-tech="godot">
+                    <h3>Lógica en Godot Engine</h3>
+                    <p>Desarrollando prototipos para entender la arquitectura de nodos, GDScript y mecánicas de juego en 3D.</p>
+                    <div style="margin-top: 15px;">
+                        <span class="tag">Godot</span>
+                        <span class="tag learning-tag">GDScript</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section id="habilidades-tech" style="padding: 40px 20px;">
+    <h2>Evolución y % Técnico</h2>
+    <div style="max-width: 800px; margin: 0 auto;">
+        <div style="margin-bottom: 20px;">
+            <span>HTML / CSS / JS</span>
+            <div style="background: #1e293b; border-radius: 10px; height: 10px;">
+                <div style="background: var(--accent-color); width: 85%; height: 100%; border-radius: 10px;"></div>
+            </div>
+            <span style="font-size: 0.8rem; float: right;">85%</span>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <span>PHP / MySQL</span>
+            <div style="background: #1e293b; border-radius: 10px; height: 10px;">
+                <div style="background: var(--accent-purple); width: 70%; height: 100%; border-radius: 10px;"></div>
+            </div>
+            <span style="font-size: 0.8rem; float: right;">70%</span>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <span>Three.js / Godot</span>
+            <div style="background: #1e293b; border-radius: 10px; height: 10px;">
+                <div style="background: #38bdf8; width: 40%; height: 100%; border-radius: 10px;"></div>
+            </div>
+            <span style="font-size: 0.8rem; float: right;">40% (En aprendizaje constante)</span>
+        </div>
+    </div>
+</section>
+
+
+        <section id="skills">
+            <h2>Habilidades Técnicas</h2>
+            <div class="skill-list">
+                <div class="skill-item"data-filter>PHP / MySQL (Back-end)</div>
+                <div class="skill-item"data-filter>Godot</div>
+                <div class="skill-item"data-filter>JavaScript</div>
+                <div class="skill-item"data-filter>HTML & CSS</div>
+                <div class="skill-item"data-filter>SQL workbench</div>
+                <div class="skill-item"data-filter>Cisco Packet Tracer (Redes)</div>
+                <div class="skill-item"data-filter>xampp</div>
+            </div>
+        </section>
+    </div>
+
+   <section id="terminal-section" style="margin-top: 50px;">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <button id="toggle-terminal" class="skill-item" style="cursor: pointer; border: 1px dashed var(--accent-color); background: transparent; color: var(--accent-color);">
+            >_ Abrir Consola de Desarrollador
+        </button>
+    </div>
+
+    <div id="terminal-window" class="terminal-container" style="display: none; max-width: 800px; margin: 0 auto;">
+        <div class="terminal-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">martin@tecnica5: ~</span>
+        </div>
+        <div class="terminal-body" id="terminal-output">
+            <p>Escribí 'help' para ver los comandos...</p>
+        </div>
+        <div class="terminal-input-line">
+            <span class="prompt">martin@tecnica5:~$</span>
+            <input type="text" id="terminal-input">
+        </div>
+    </div>
+</section>
+
+    </div>
+</section>
+
+<section id="cv-section" style="text-align: center; padding: 60px 20px; background: rgba(30, 41, 59, 0.3);">
+    <h2>Mi Currículum Vitae</h2>
+    <p style="margin-bottom: 30px;">Podés previsualizar mi formación técnica o descargar el archivo directamente</p>
+    
+    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <button id="preview-cv" class="cv-button" style="background: var(--accent-color); color: #0f172a;">
+            <span class="icon">👁️</span> Vista Previa
+        </button>
+
+        <a href="CURRICULUM VITAE.pdf" download="CV_Martin_Piza_Tecnico" class="cv-button">
+            <span class="icon">📥</span> Descargar PDF
+        </a>
+    </div>
+
+    <div id="cv-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <iframe src="CURRICULUM VITAE.pdf" width="100%" height="500px"></iframe>
+        </div>
+    </div>
+</section>
+    </a>
+</section>
+    </a>
+</section>
+<section id="publico-objetivo" style="padding: 60px 20px; background: rgba(30, 41, 59, 0.2); border-radius: 16px; margin-top: 40px;">
+    <h2 style="text-align: center; border-left: none; padding-left: 0;">Público Objetivo</h2>
+    <p style="text-align: center; max-width: 700px; margin: 0 auto 30px auto; color: var(--secondary-color);">
+        Mi trabajo está enfocado en brindar soluciones técnicas y creativas para diferentes sectores:
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Empresas y Comercios</h3>
+            <p>Negocios que necesiten digitalizar su gestión mediante sistemas **PHP/MySQL** o mejorar su presencia con herramientas informáticas eficientes</p>
+        </div>
+
+        <div class="card">
+            <h3>Estudios de Videojuegos</h3>
+            <p>Desarrolladores en busca de un programador junior con bases en **Godot y Three.js** para la creación de mecánicas y entornos 3D</p>
+        </div>
+
+        <div class="card">
+            <h3>Sector IT & Soporte</h3>
+            <p>Empresas que requieran técnicos capacitados en **infraestructura de redes** y mantenimiento de sistemas profesionales.</p>
+        </div>
+    </div>
+</section>
+
+<section id="ecosistema-digital" style="padding: 60px 20px; text-align: center;">
+    <h2>🔗 Ecosistema y Contacto</h2>
+    <p style="margin-bottom: 40px; color: var(--secondary-color);">Herramientas de desarrollo, despliegue y canales de comunicación profesional.</p>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 30px; margin-bottom: 50px; flex-wrap: wrap;">
+        <div class="card" style="width: 150px;">
+            <p>Repositorio</p>
+            <a href="https://github.com/tu-usuario" target="_blank" style="text-decoration: none; color: var(--accent-color); font-weight: bold;">GITHUB</a>
+        </div>
+        
+        <div style="font-size: 2rem; color: var(--accent-purple);"> ➔ </div>
+
+        <div class="card" style="width: 150px; border: 1px solid #25c2a0;">
+            <p>Deploy</p>
+            <a href="https://www.netlify.com/" target="_blank" style="text-decoration: none; color: #25c2a0; font-weight: bold;">NETLIFY</a>
+        </div>
+
+        <div class="social-links-container">
+    <a href="https://linkedin.com/in/tu-perfil" class="btn-tech btn-linkedin" target="_blank">LinkedIn</a>
+    
+    <a href="mailto:martinleonelpizacardozo@gmail.com" class="btn-tech btn-mail" target="_blank">Email</a>
+    
+    <a href="https://wa.me/541151400610" class="btn-tech btn-whatsapp" target="_blank">WhatsApp (11 5140-0610)</a>
+    
+    <a href="https://instagram.com/chico_m.o.d.e.l" class="btn-tech btn-instagram" target="_blank">Instagram (@chico_m.o.d.e.l)</a>
+    
+    <a href="https://discord.com/users/el_piza_cracks" class="btn-tech btn-discord" target="_blank">Discord (el_piza_cracks)</a>
+    
+    <a href="#" class="btn-tech">Zoom / Meet</a>
+</div>
+</div>
+    </div>
+</section>
+
+    <footer>
+        <p>© 2026 | Berazategui, Buenos Aires</p>
+        <div class="contact-links">
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": ["#38bdf8", "#a855f7"] }, // Colores de acento
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#94a3b8", "opacity": 0.3, "width": 1 },
+                "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                "modes": { "repulse": { "distance": 100, "duration": 0.4 }, "push": { "particles_nb": 4 } }
+            },
+            "retina_detect": true
+        });
+        const cards = document.querySelectorAll('.card');
+
+cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; // Posición X del mouse dentro de la card
+        const y = e.clientY - rect.top;  // Posición Y del mouse dentro de la card
+
+        // Creamos un degradado radial que sigue al mouse
+        card.style.background = `
+            radial-gradient(
+                circle at ${x}px ${y}px, 
+                rgba(56, 189, 248, 0.15), 
+                rgba(30, 41, 59, 0.7) 80%
+            )
+        `;
+    });
+
+    // Cuando el mouse sale, vuelve al fondo original
+    card.addEventListener('mouseleave', () => {
+        card.style.background = 'rgba(30, 41, 59, 0.7)';
+    });
+});
+
+const input = document.getElementById('terminal-input');
+const output = document.getElementById('terminal-output');
+
+
+
+input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        const valor = input.value.toLowerCase().trim();
+        
+        // 1. Mostrar lo que escribiste
+        const p = document.createElement('p');
+        p.innerHTML = `<span style="color: #38bdf8">martin@tecnica5:~$</span> ${valor}`;
+        output.appendChild(p);
+
+        // 2. ACCIONES ESPECIALES (Lo que la consola "HACE")
+        if (valor === 'exit') {
+            document.getElementById('terminal-window').style.display = 'none';
+            document.getElementById('toggle-terminal').innerText = ">_ Abrir Consola";
+        } 
+        else if (valor === 'cv') {
+            document.getElementById("cv-modal").style.display = "block";
+        }
+        else if (valor === 'social') {
+            window.open('https://www.instagram.com/chico_m.o.d.e.l/', '_blank');
+        }
+        else if (valor === 'clear') {
+            output.innerHTML = '';
+        }
+        
+        // 3. RESPUESTAS DE TEXTO (Lo que la consola "DICE")
+        else if (comandos[valor]) {
+            const response = document.createElement('p');
+            response.style.color = '#fff';
+            response.innerText = `> ${comandos[valor]}`;
+            output.appendChild(response);
+        } 
+        else {
+            const error = document.createElement('p');
+            error.style.color = '#ff5f56';
+            error.innerText = `> Comando no reconocido. Escribí 'help'`;
+            output.appendChild(error);
+        }
+
+        input.value = '';
+        output.scrollTop = output.scrollHeight;
+    }
+});
+
+class TextScramble {
+  constructor(el) {
+    this.el = el;
+    this.chars = '!<>-_\\/[]{}—=+*^?#________'; // Caracteres "hacker"
+    this.update = this.update.bind(this);
+  }
+  setText(newText) {
+    const oldText = this.el.innerText;
+    const length = Math.max(oldText.length, newText.length);
+    const promise = new Promise((resolve) => (this.resolve = resolve));
+    this.queue = [];
+    for (let i = 0; i < length; i++) {
+      const from = oldText[i] || '';
+      const to = newText[i] || '';
+      const start = Math.floor(Math.random() * 40);
+      const end = start + Math.floor(Math.random() * 40);
+      this.queue.push({ from, to, start, end });
+    }
+    cancelAnimationFrame(this.frameRequest);
+    this.frame = 0;
+    this.update();
+    return promise;
+  }
+  update() {
+    let output = '';
+    let complete = 0;
+    for (let i = 0, n = this.queue.length; i < n; i++) {
+      let { from, to, start, end, char } = this.queue[i];
+      if (this.frame >= end) {
+        complete++;
+        output += to;
+      } else if (this.frame >= start) {
+        if (!char || Math.random() < 0.28) {
+          char = this.randomChar();
+          this.queue[i].char = char;
+        }
+        output += `<span style="color: var(--accent-color)">${char}</span>`;
+      } else {
+        output += from;
+      }
+    }
+    this.el.innerHTML = output;
+    if (complete === this.queue.length) {
+      this.resolve();
+    } else {
+      this.frameRequest = requestAnimationFrame(this.update);
+      this.frame++;
+    }
+  }
+  randomChar() {
+    return this.chars[Math.floor(Math.random() * this.chars.length)];
+  }
+}
+
+// APLICAR EL EFECTO AL NOMBRE
+const el = document.querySelector('header h1');
+const fx = new TextScramble(el);
+
+// Cuando pasas el mouse por el nombre, se activa
+el.addEventListener('mouseenter', () => {
+    fx.setText('Martín Piza'); // Acá pone tu nombre o lo que quieras que diga
+});
+
+const tiltCards = document.querySelectorAll('.card');
+
+tiltCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        
+        // Calculamos la posición del mouse relativa al centro de la tarjeta
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        // Calculamos la rotación (máximo 15 grados)
+        const rotateX = ((y - centerY) / centerY) * -15;
+        const rotateY = ((x - centerX) / centerX) * 15;
+        
+        // Aplicamos la transformación 3D
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+        
+        // Actualizamos las variables para el brillo (glare)
+        card.style.setProperty('--x', `${x}px`);
+        card.style.setProperty('--y', `${y}px`);
+    });
+
+    // Cuando el mouse sale, la tarjeta vuelve a su estado normal
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    });
+});
+const botonesFiltro = document.querySelectorAll('.skill-item[data-filter]');
+const tarjetas = document.querySelectorAll('.card[data-tech]');
+
+botonesFiltro.forEach(boton => {
+    boton.addEventListener('click', () => {
+        const categoria = boton.getAttribute('data-filter');
+
+        tarjetas.forEach(tarjeta => {
+            // Si elegimos "all", mostramos todo. Si no, comparamos la etiqueta.
+            if (categoria === 'all' || tarjeta.getAttribute('data-tech') === categoria) {
+                tarjeta.style.display = 'block';
+                // Opcional: Agregar una pequeña animación de entrada
+                tarjeta.style.animation = 'fadeIn 0.5s ease forwards';
+            } else {
+                tarjeta.style.display = 'none';
+            }
+        });
+    });
+});
+// Buscá esta línea y agregá la clase del botón de CV
+const clickables = document.querySelectorAll('a, button, .card, .skill-item, #terminal-input, .cv-button');
+
+const modal = document.getElementById("cv-modal");
+const btnPreview = document.getElementById("preview-cv");
+const spanClose = document.getElementsByClassName("close-modal")[0];
+
+// Al hacer clic, se abre el modal
+btnPreview.onclick = function() {
+  modal.style.display = "block";
+}
+
+// Al hacer clic en la (X), se cierra
+spanClose.onclick = function() {
+  modal.style.display = "none";
+}
+
+// Si el usuario hace clic fuera de la ventana blanca, también se cierra
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+const btnTerminal = document.getElementById('toggle-terminal');
+const terminalWindow = document.getElementById('terminal-window');
+const termInput = document.getElementById('terminal-input');
+
+btnTerminal.addEventListener('click', () => {
+    // Si está oculta la muestra, si está a la vista la oculta
+    if (terminalWindow.style.display === "none") {
+        terminalWindow.style.display = "block";
+        termInput.focus(); // Le da el foco automáticamente al abrir
+        btnTerminal.innerText = "Cerrar Consola";
+    } else {
+        terminalWindow.style.display = "none";
+        btnTerminal.innerText = ">_ Abrir Consola de Desarrollador";
+    }
+});
+
+const comandos = {
+    'help': 'Comandos: whoami, skills, proyectos, cv, contact, social, clear, exit',
+    'whoami': 'Martín Leonel Piza Cardozo. 17 años. Estudiante de 7mo año en Técnica 5.',
+    'skills': 'HTML, CSS, JS, Three.js, PHP, MySQL, Godot y Redes Cisco.',
+    'proyectos': 'Gestión Escolar (PHP), Web 3D (Three.js) y Prototipos en Godot.',
+    'contact': 'Email: martinleonelpizacardozo@gmail.com | Cel: 11 5140-0610',
+    'social': 'Abriendo Instagram...',
+    'cv': 'Abriendo previsualización de CV...',
+    'exit': 'Cerrando terminal...',
+    'clear': 'limpiar'
+};
+
+// Modificamos un poquito el evento del Enter para el comando 'exit'
+termInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        const valor = termInput.value.toLowerCase().trim();
+        if (valor === 'exit') {
+            terminalWindow.style.display = "none";
+            btnTerminal.innerText = ">_ Abrir Consola de Desarrollador";
+            termInput.value = '';
+            return;
+        }
+        if (valor === 'cv') {
+            document.getElementById("cv-modal").style.display = "block";
+        }
+        // ... acá sigue el resto de tu lógica de comandos que ya tenías
+    }
+});
+
+// Seleccionamos todos los botones que queremos que tengan efecto 3D
+const botonesTech = document.querySelectorAll('.btn-tech');
+
+botonesTech.forEach(boton => {
+    boton.addEventListener('mousemove', (e) => {
+        // Obtenemos la posición del mouse relativa al botón
+        const rec = boton.getBoundingClientRect();
+        const mouseX = e.clientX - rec.left;
+        const mouseY = e.clientY - rec.top;
+        
+        // Calculamos el centro del botón
+        const centerX = rec.width / 2;
+        const centerY = rec.height / 2;
+        
+        // Calculamos la inclinación (multiplicá el 10 o 15 para más/menos efecto)
+        const angleX = (mouseY - centerY) / 10;
+        const angleY = (centerX - mouseX) / 10;
+        
+        // Aplicamos la rotación 3D
+        boton.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg) scale(1.05) translateY(-5px)`;
+    });
+
+    // Resetear el botón cuando el mouse sale
+    boton.addEventListener('mouseleave', () => {
+        boton.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1) translateY(0px)';
+        boton.style.transition = 'all 0.5s ease-out'; // Suavidad al volver
+    });
+    
+    // Suavidad al entrar
+    boton.addEventListener('mouseenter', () => {
+        boton.style.transition = 'none'; // Quita la transición para que reaccione rápido al mouse
+    });
+});
+
+
+
+
+    </script>
+</body>
+</html>

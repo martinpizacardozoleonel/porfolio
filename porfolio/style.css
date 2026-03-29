@@ -1,0 +1,531 @@
+ <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #041d36;
+            --accent-color: #38bdf8; /* Cyan */
+            --accent-purple: #a855f7; /* Violeta */
+            --secondary-color: #94a3b8;
+        }
+
+       body {
+    background-color: #0f172a; /* Este es el nombre del color oscuro */
+    color: #f1f5f9;            /* Color de la letra (blanco suave) */
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;        /* Evita que aparezca una barra abajo */
+}
+        /* --- Encabezado Dinámico --- */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative; /* Para las partículas de fondo */
+            background: linear-gradient(180deg, rgba(15,23,42,1) 0%, rgba(30,41,59,0.8) 100%);
+            padding: 40px 20px;
+        }
+
+        /* Contenedor para el efecto de partículas */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1; /* Detrás del contenido */
+        }
+
+        /* Contenido del header sobre las partículas */
+        .header-content {
+            z-index: 2;
+            position: relative;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            margin: 10px 0;
+            color: var(--accent-color);
+            text-shadow: 0 0 15px rgba(56,189,248,0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            max-width: 600px;
+            margin: 5px 0;
+        }
+
+        /* --- Contenedor y Secciones --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        h2 {
+            border-left: 4px solid var(--accent-purple);
+            padding-left: 15px;
+            margin-top: 50px;
+            font-size: 2rem;
+            color: var(--text-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+       .card {
+    /* Color de fondo con transparencia (Alpha) */
+    background: rgba(30, 41, 59, 0.7); 
+    
+    /* El efecto de desenfoque de fondo */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Para Safari */
+    
+    padding: 30px;
+    border-radius: 16px;
+    
+    /* Un borde finito que simula el brillo del vidrio */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+    /* Resplandor suave */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    background: rgba(30, 41, 59, 0.85);
+}
+
+        /* Pequeño efecto de resplandor en hover para las cards */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(168,85,247,0.1) 0%, rgba(0,0,0,0) 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-purple);
+            box-shadow: 0 15px 30px rgba(168,85,247,0.2);
+        }
+
+        .tag {
+            background: var(--accent-color);
+            color: #0f172a;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .learning-tag {
+            background: var(--accent-purple);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .skill-item {
+            background: #334155;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent-color);
+        }
+
+        /* --- Footer y Contacto --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--secondary-color);
+            border-top: 1px solid #334155;
+            margin-top: 50px;
+            background-color: rgba(30,41,59,0.5);
+        }
+
+        .contact-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border: 2px solid var(--accent-color);
+            border-radius: 30px;
+            transition: all 0.2s ease;
+        }
+
+        .contact-link:hover {
+            background-color: var(--accent-color);
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(56,189,248,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .profile-pic { width: 150px; height: 150px; }
+            .contact-links { flex-direction: column; gap: 10px; }
+        }
+
+        /* Estilos del Botón Flotante */
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    background: var(--card-bg);
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--accent-color);
+}
+
+/* --- VARIABLES PARA EL MODO CLARO --- */
+body.light-mode {
+    --bg-color: #f8fafc;        /* Gris muy claro */
+    --card-bg: #ffffff;        /* Blanco puro */
+    --text-color: #1e293b;     /* Azul oscuro para el texto */
+    --secondary-color: #64748b; /* Gris para textos secundarios */
+}
+
+/* Ajustes visuales para el modo claro */
+body.light-mode header {
+    background: linear-gradient(180deg, #0061e0 0%, #f8fafc 100%);
+}
+
+body.light-mode .card {
+    border: 1px solid #440202;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .skill-item {
+    background: #e2e8f0;
+}
+
+.terminal-container {
+    background: #000;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    margin-top: 20px;
+    border: 1px solid #333;
+}
+
+.terminal-header {
+    background: #333;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+.terminal-title { color: #bbb; font-size: 0.8rem; margin-left: 10px; }
+
+.terminal-body {
+    padding: 20px;
+    height: 250px;
+    overflow-y: auto;
+    color: #0f0; /* Verde neón */
+    font-size: 0.9rem;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+}
+
+.terminal-input-line {
+    display: flex;
+    padding: 0 20px 20px 20px;
+    background: #000;
+}
+
+.prompt { color: #38bdf8; margin-right: 10px; }
+
+#terminal-input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    outline: none;
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.scramble-text {
+    display: inline-block;
+    font-family: 'Courier New', Courier, monospace; /* Fuente técnica */
+    min-width: 10ch; /* Evita que el ancho cambie mientras saltan las letras */
+    cursor: default;
+}
+
+/* Esto le da profundidad al contenedor de las tarjetas */
+.grid {
+    perspective: 1000px;
+}
+
+.card {
+    /* Agregamos esto para que las transformaciones sean fluidas */
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.1s ease-out; /* Movimiento rápido para que siga al mouse */
+}
+
+/* Un brillo que aparece dentro de la tarjeta al inclinarla */
+.card-glare {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,0.15) 0%, transparent 80%);
+    border-radius: 16px;
+}
+
+
+.card h3 {
+    /* Esto hace que el texto se separe físicamente de la tarjeta al inclinarla */
+    transform: translateZ(50px);
+    display: block;
+}
+
+.card p {
+    transform: translateZ(30px);
+}
+.cv-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--accent-purple) 0%, #7e22ce 100%);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 20px rgba(168, 85, 247, 0.3);
+}
+
+.cv-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(168, 85, 247, 0.5);
+    filter: brightness(1.1);
+}
+
+.cv-button .icon {
+    font-size: 1.4rem;
+}
+
+/* Ajuste para el modo claro */
+body.light-mode .cv-button {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Ventana Modal */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 10000; /* Por encima de todo, incluso del cursor personalizado */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid var(--accent-color);
+    width: 80%;
+    max-width: 900px;
+    border-radius: 16px;
+    position: relative;
+}
+
+.close-modal {
+    color: var(--text-color);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: var(--accent-purple);
+}
+
+iframe {
+    border-radius: 8px;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+    .cv-button {
+        width: 100%;
+        justify-content: center;
+    }
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+    iframe {
+        height: 400px;
+    }
+}
+/* Contenedor de los botones */
+.social-links-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; /* Importante para el punto de Responsive en el celu */
+    margin-top: 30px;
+}
+
+/* Estilo base de los botones tipo cápsula */
+.btn-tech {
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: white;
+    transition: all 0.3s ease-in-out; /* Animación suave */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* EFECTOS DE NEON INDIVIDUALES AL PASAR EL MOUSE (HOVER) */
+
+/* Discord (Morado Neon) */
+.btn-discord:hover {
+    background: #5865F2;
+    box-shadow: 0 0 15px #5865F2, 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05); /* Efecto de elevación y zoom */
+    border-color: #7289DA;
+}
+
+/* WhatsApp (Verde Neon) */
+.btn-whatsapp:hover {
+    background: #25D366;
+    box-shadow: 0 0 15px #25D366, 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    border-color: #34E073;
+}
+
+/* LinkedIn (Azul Neon) */
+.btn-linkedin:hover {
+    background: #0077b5;
+    box-shadow: 0 0 15px #0077b5, 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    border-color: #00A0DC;
+}
+
+/* Instagram (Rosa Neon) */
+.btn-instagram:hover {
+    background: #e1306c;
+    box-shadow: 0 0 15px #e1306c, 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    border-color: #F56040;
+}
+
+/* Mail (Morado General - Usando tu color de acento) */
+.btn-mail:hover {
+    background: var(--accent-purple);
+    box-shadow: 0 0 15px var(--accent-purple), 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    border-color: #B24BF3;
+}
+
+/* Contenedor principal de los botones */
+.social-links-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    /* Activa la perspectiva para el efecto 3D en los hijos */
+    perspective: 1000px;
+}
+
+/* Modificamos los botones actuales (clase .btn-tech) */
+.btn-tech {
+    /* ... mantené tu estilo base (padding, background, border, etc.) ... */
+    
+    /* Agregamos estas propiedades para el 3D */
+    transform-style: preserve-3d;
+    will-change: transform; /* Optimización para animaciones suaves */
+}
+    </style>
