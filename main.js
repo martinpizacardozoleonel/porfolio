@@ -378,7 +378,7 @@ const TERM_COMMANDS = {
     proyectos: {
         desc: 'Lista de proyectos',
         run() {
-            termPrint('Lista de Tareas Firebase · Code Invaders · Godot Physics · Asistencia EEST5 · Ozark · Duck Game · DibujoAcademia');
+            termPrint('Lista de Tareas Firebase · Code Invaders · Godot Physics · Asistencia EEST5 · Ozark · Duck Game · DibujoAcademia · Sello Viajero (Olimpiadas)');
         }
     },
     cv: {

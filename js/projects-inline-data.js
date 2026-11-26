@@ -181,6 +181,36 @@ window.PROJECTS_DATA = {
       "featured": true
     }
   },
+  "olimpiadas-programacion": {
+    "id": "olimpiadas-programacion",
+    "name": "Sello Viajero — Olimpiadas de Programación",
+    "category": "PROYECTO EN EQUIPO",
+    "shortDescription": "Agencia de viajes interactiva desarrollada en equipo para las Olimpiadas de Programación: paquetes, vuelos y hoteles con carrito, filtros y reserva online.",
+    "detailedExplanation": "Aplicación web de una agencia de viajes creada de forma colaborativa para la competencia de programación. Implementa un catálogo de 19 destinos (paquetes, vuelos y hoteles) con búsqueda por destino, filtros por tipo, presupuesto máximo y cantidad de pasajeros. Cada producto tiene ficha detallada con itinerario, precio en ARS/USD y alta al carrito de compras. La interfaz incluye modo oscuro, selector de moneda, panel de ajustes y diseño responsive. Todas las imágenes de destinos son locales, optimizadas y corresponden al lugar que representan, evitando dependencias de servicios externos y tiempos de carga. El proyecto se complementa con los diagramas de casos de uso y el diseño de la base de datos incluidos en la carpeta.",
+    "technologies": [
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "LocalStorage",
+      "SPA",
+      "Diseño responsive"
+    ],
+    "images": [
+      "olimpiadas-programacion.jpg"
+    ],
+    "links": [
+      {
+        "type": "demo",
+        "url": "Olimpiadas PROGRAMACION/pagina de vuelos/sello-viajero.html",
+        "label": "Ver demo"
+      }
+    ],
+    "metadata": {
+      "moduleNumber": "OLIMPIADAS",
+      "completionDate": "2026-11-26",
+      "featured": false
+    }
+  },
   "ozark-emprendimiento": {
     "id": "ozark-emprendimiento",
     "name": "Ozark — Juego de Emprendimiento",
