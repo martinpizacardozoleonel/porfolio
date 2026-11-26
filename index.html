@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martin Piza | Técnico en Programación & GameDev</title>
+    <meta name="description" content="Portafolio profesional de Martín Piza Cardozo, Técnico en Programación y apasionado desarrollador de videojuegos 3D.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="IMG/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<canvas id="code-rain" aria-hidden="true"></canvas>
+<div id="cursor-spot" aria-hidden="true"></div>
+
+<div id="scroll-progress" aria-hidden="true"><div id="scroll-progress-bar"></div></div>
+
+<div id="dev-hud" aria-hidden="true">
+    <div class="hud-head"><span class="hud-dot"></span><span id="hud-status">scroll --watch</span></div>
+    <div class="hud-row"><span class="hud-key">dir</span><span id="hud-dir">IDLE</span></div>
+    <div class="hud-row"><span class="hud-key">sector</span><span id="hud-sector">sobre-mi</span></div>
+    <div class="hud-row"><span class="hud-key">build</span><span id="hud-build">0%</span></div>
+    <div class="hud-track"><i id="hud-fill"></i></div>
+</div>
+
+<div id="matrix-transition" aria-hidden="true">
+    <canvas></canvas>
+</div>
+
+<!-- Custom language picker button -->
+<button id="lang-btn" onclick="openLangModal()" title="Cambiar idioma">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+    <span id="lang-current">ES</span>
+</button>
+
+<!-- Language modal -->
+<div id="lang-modal" hidden onclick="if(event.target===this)closeLangModal()">
+    <div class="lang-modal-box">
+        <div class="lang-modal-header">
+            <span>// SELECCIONAR IDIOMA</span>
+            <button onclick="closeLangModal()">✕</button>
+        </div>
+        <input id="lang-search" type="text" placeholder="Buscar idioma..." oninput="filterLangs(this.value)" autocomplete="off">
+        <div class="lang-list" id="lang-list"></div>
+        <div class="lang-modal-footer">
+            <button class="btn" onclick="closeLangModal()">CANCELAR</button>
+            <button class="btn btn-primary" onclick="applyLang()">ACEPTAR</button>
+        </div>
+    </div>
+</div>
+
+<audio id="ambient-drone" loop src="https://actions.google.com/sounds/v1/science_fiction/ambient_space_machine.ogg"></audio>
+
+<nav>
+    <div class="logo">Martin Piza<span></span></div>
+    <div class="nav-links">
+        <a href="#core" class="active">Sobre mí</a>
+        <a href="#quantum">Proyectos</a>
+        <a href="#solution">Habilidades</a>
+        <a href="#systems">Contacto</a>
+    </div>
+
+</nav>
+
+<div id="satellite-popup" class="satellite-popup">
+    <div class="sat-header">
+        <span id="sat-title">NODE</span>
+        <button onclick="closeSatellitePopup()">[X]</button>
+    </div>
+    <div class="sat-body">
+        <p><strong>ESTADO:</strong> <span style="color:#22c55e;">ONLINE</span></p>
+        <p><strong>UBL:</strong> <span id="sat-coords">—</span></p>
+        <p style="margin-top:8px;font-style:italic;" id="sat-desc">...</p>
+    </div>
+</div>
+
+<main>
+
+<!-- SECTION 1: SOBRE MÍ -->
+<section id="core" class="hero-section">
+    <div id="hero-canvas"></div>
+    <div class="section-inner">
+        <span class="tag">// SOBRE MÍ</span>
+
+        <div class="profile-row">
+            <div class="avatar-wrapper">
+                <img src="IMG/IMG-20251022-WA0075.jpg" alt="Martín Piza">
+            </div>
+            <div>
+                <h1>Martín Piza</h1>
+                <div class="sub">Técnico en Programación · Estudiante 7mo Año · GameDev</div>
+            </div>
+        </div>
+
+        <p class="desc" style="margin-bottom:24px;">
+            Estudiante del último año de Técnico en Programación en la E.E.S.T N°5 de Berazategui. Me apasiona el diseño de software interactivo, la arquitectura de sistemas y los motores de videojuegos 3D. Mi aspiración es liderar mi propio estudio independiente de videojuegos.
+        </p>
+
+        <div class="metrics">
+            <div class="metric">
+                <span class="lbl">Formación</span>
+                <span class="val">Técnico</span>
+            </div>
+            <div class="metric">
+                <span class="lbl">Enfoque</span>
+                <span class="val">GameDev</span>
+            </div>
+            <div class="metric">
+                <span class="lbl">Año</span>
+                <span class="val">7mo</span>
+            </div>
+            <div class="metric">
+                <span class="lbl">Stack</span>
+                <span class="val">Full Stack</span>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+            <span class="card-tag"><svg style="width:12px;height:12px;vertical-align:middle;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 3L3 7.5l9 4.5 9-4.5L12 3z"/><path d="M3 12l9 4.5L21 12"/><path d="M3 16l9 4.5L21 16"/></svg> ACADEMIA</span>
+            <h4>Técnico en Programación</h4>
+            <p>E.E.S.T N°5 — Berazategui · 7mo año · Prácticas Profesionalizantes activas</p>
+            <div class="tags-row"><span class="tag-sm">POO</span><span class="tag-sm">Redes Cisco</span><span class="tag-sm">SQL</span></div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+            <span class="card-tag"><svg style="width:12px;height:12px;vertical-align:middle;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 2a7 7 0 00-4 12.74V17a2 2 0 002 2h4a2 2 0 002-2v-2.26A7 7 0 0012 2z"/><path d="M9 21h6"/><path d="M12 9v2"/></svg> IA / CERTIFICACIÓN</span>
+            <h4>Introducción a la IA</h4>
+            <p>Autodidacta — en progreso · Fundamentos de IA y sus aplicaciones en la vida cotidiana</p>
+            <div class="tags-row"><span class="tag-sm">IA</span><span class="tag-sm">Chatbots</span></div>
+        </div>
+
+        <button class="btn btn-primary" onclick="document.getElementById('quantum').scrollIntoView({behavior:'smooth'})">VER PROYECTOS</button>
+
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 2: PROYECTOS -->
+<section id="quantum">
+    <div class="section-inner">
+        <span class="tag">// PROYECTOS</span>
+        <h2>Proyectos & Prototipos</h2>
+        <p class="desc">
+            Sistemas interactivos, motores gráficos 3D y aplicaciones web de gestión. Cada proyecto representa una iteración en mi evolución como desarrollador.
+        </p>
+
+        <div class="card-grid" id="project-grid">
+            <div class="project-group-heading">
+                <span class="tag">// INDIVIDUAL</span>
+                <h3>Proyectos individuales</h3>
+                <p>Desarrollados por mi cuenta, desde la idea hasta la implementación.</p>
+            </div>
+            <div class="card" data-tech="gamedev" data-project-id="duck-game">
+                <div class="card-img" style="background:linear-gradient(135deg,#04101c,#0d2a3f)">
+                    <div class="card-img-overlay"></div>
+                    <img src="IMG/duckgame-rematerizado-logo.svg" alt="Duck Game Rematerizado">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">MODULO_10 / PYGAME</span>
+                    <h4>Duck Game Rematerizado</h4>
+                    <p>Remasterización con temática invernal: 4 patos en un mismo teclado, 31 armas, bots, lobby con chat y rondas. Proyecto de escritorio en Python.</p>
+                    <div class="tags-row"><span class="tag-sm">Python</span><span class="tag-sm">Pygame</span><span class="tag-sm">Game Design</span></div>
+                    <button class="btn-details" onclick="openProjectDetails('duck-game'); return false;" aria-label="Ver detalles de Duck Game Rematerizado">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <span>VER DETALLES</span>
+                    </button>
+                </div>
+            </div>
+            <div class="project-group-heading">
+                <span class="tag">// EN EQUIPO</span>
+                <h3>Proyectos en equipo</h3>
+                <p>Trabajos realizados en la escuela junto a compañeros y docentes.</p>
+            </div>
+            <a href="crear%20nuestra%20base%20de%20datos/lista%20de%20tareas/index.html" class="card" data-tech="backend" data-project-id="lista-tareas-firebase">
+                <div class="card-img" style="background:linear-gradient(135deg,#0a1a2e,#0d4a4a)">
+                    <div class="card-img-overlay"></div>
+                    <img src="IMG/lista-tareas-firebase.png" alt="Lista de Tareas con Firebase">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">MODULO_01 / FIREBASE</span>
+                    <h4>Lista de Tareas Firebase</h4>
+                    <p>Aplicación web de gestión de tareas con autenticación de usuarios y datos en la nube usando Firebase Auth y Firestore.</p>
+                    <div class="tags-row"><span class="tag-sm">JavaScript</span><span class="tag-sm">Firebase</span><span class="tag-sm">Firestore</span></div>
+                    <button class="btn-details" onclick="event.preventDefault(); openProjectDetails('lista-tareas-firebase'); return false;" aria-label="Ver detalles de Lista de Tareas Firebase">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <span>VER DETALLES</span>
+                    </button>
+                </div>
+            </a>
+            <div class="card" data-tech="gamedev" data-project-id="prototipos-godot">
+                <div class="card-img" style="background:linear-gradient(135deg,#1e0f2e,#2d1a4e)">
+                    <div class="card-img-overlay"></div>
+                    <img src="IMG/godot.png" alt="Prototipos Físicos en Godot">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">MODULO_03 / GODOT_PHYSICS</span>
+                    <h4>Prototipos Físicos en Godot</h4>
+                    <p>Prototipado rápido de videojuegos 3D con físicas avanzadas, colisiones y lógica de enemigos en Godot Engine.</p>
+                    <div class="tags-row"><span class="tag-sm">GDScript</span><span class="tag-sm">Godot 4</span></div>
+                    <button class="btn-details" onclick="openProjectDetails('prototipos-godot'); return false;" aria-label="Ver detalles de Prototipos Físicos en Godot">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <span>VER DETALLES</span>
+                    </button>
+                </div>
+            </div>
+            <a href="Juego_tutorial-junior/public/index.html" class="card" data-tech="gamedev" data-project-id="code-invaders-junior">
+                <div class="card-img" style="background:linear-gradient(135deg,#2e0a1a,#4a0d2a)">
+                    <div class="card-img-overlay"></div>
+                    <img src="IMG/code-invaders.png" alt="Code Invaders - Versión Junior">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">MODULO_04 / GAME_TUTORIAL</span>
+                    <h4>Code Invaders - Junior</h4>
+                    <p>Versión tutorial de Code Invaders para aprender HTML, CSS y JavaScript mediante un juego educativo estilo Galaga.</p>
+                    <div class="tags-row"><span class="tag-sm">JavaScript</span><span class="tag-sm">Node.js</span><span class="tag-sm">PostgreSQL</span></div>
+                    <button class="btn-details" onclick="event.preventDefault(); openProjectDetails('code-invaders-junior'); return false;" aria-label="Ver detalles de Code Invaders Junior">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <span>VER DETALLES</span>
+                    </button>
+                </div>
+            </a>
+            <a href="Proyecto-Juego-tutorial(completo)/Code-InvadersVcomplete1.0/public/index.html" class="card" data-tech="gamedev" data-project-id="code-invaders-completo">
+                <div class="card-img" style="background:linear-gradient(135deg,#2e1a0a,#4a2d0d)">
+                    <div class="card-img-overlay"></div>
+                    <img src="IMG/code-invaders.png" alt="Code Invaders - Proyecto completo">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">MODULO_07 / GAME_COMPLETE</span>
+                    <h4>Code Invaders Completo</h4>
+                    <p>Versión completa del juego educativo con ranking, perfiles, clanes y mecánicas de programación en HTML, CSS y JavaScript.</p>
+                    <div class="tags-row"><span class="tag-sm">JavaScript</span><span class="tag-sm">Node.js</span><span class="tag-sm">PostgreSQL</span></div>
+                    <button class="btn-details" onclick="event.preventDefault(); openProjectDetails('code-invaders-completo'); return false;" aria-label="Ver detalles de Code Invaders Completo">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <span>VER DETALLES</span>
+                    </button>
+                </div>
+            </a>
+            <a href="asistencia-app - copia/index.html" class="card" data-tech="backend" data-project-id="asistencia-eest5">
+                <div class="card-img" style="background:linear-gradient(135deg,#0a2e1a,#0d4a2a)">
+                    <div class="card-img-overlay"></div>
+                    <img src="IMG/asistencia-eest5-logo.png" alt="Asistencia App">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">MODULO_08 / ASISTENCIA</span>
+                    <h4>Asistencia E.E.S.T N°5</h4>
+                    <p>Aplicación de gestión de asistencia escolar con control de alumnos y reportes académicos.</p>
+                    <div class="tags-row"><span class="tag-sm">JavaScript</span><span class="tag-sm">HTML5</span></div>
+                    <button class="btn-details" onclick="event.preventDefault(); openProjectDetails('asistencia-eest5'); return false;" aria-label="Ver detalles de Asistencia EEST5">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <span>VER DETALLES</span>
+                    </button>
+                </div>
+            </a>
+            <a href="juego%20de%20emprendimiento/dist/index.html" class="card" data-tech="gamedev" data-project-id="ozark-emprendimiento">
+                <div class="card-img" style="background:linear-gradient(135deg,#0a0a14,#2a1a0a)">
+                    <div class="card-img-overlay"></div>
+                    <img src="IMG/ozark-interactivo-logo.png" alt="Ozark - Juego de Emprendimiento">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">MODULO_09 / NARRATIVA_3D</span>
+                    <h4>Ozark — Juego de Emprendimiento</h4>
+                    <p>Aventura narrativa 3D con decisiones ramificadas y múltiples finales. Escenas del lago Ozark renderizadas en tiempo real con Three.js.</p>
+                    <div class="tags-row"><span class="tag-sm">JavaScript</span><span class="tag-sm">Three.js</span><span class="tag-sm">Vite</span></div>
+                    <button class="btn-details" onclick="event.preventDefault(); openProjectDetails('ozark-emprendimiento'); return false;" aria-label="Ver detalles de Ozark Juego de Emprendimiento">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <span>VER DETALLES</span>
+                    </button>
+                </div>
+            </a>
+            <a href="proyecto%20de%20curso(AGOSTO)/index.html" class="card" data-tech="backend" data-project-id="dibujo-academia">
+                <div class="card-img" style="background:linear-gradient(135deg,#1a120a,#3a2410)">
+                    <div class="card-img-overlay"></div>
+                    <img src="IMG/tecnicadibujo-curso-logo.png" alt="DibujoAcademia - Proyecto de Curso">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">MODULO_11 / E-LEARNING</span>
+                    <h4>DibujoAcademia — Proyecto de Curso</h4>
+                    <p>Plataforma de cursos de dibujo online: catálogo, inscripciones, aula virtual, certificados, pagos y panel de administración. Demo interactiva con backend Express + SQLite.</p>
+                    <div class="tags-row"><span class="tag-sm">JavaScript</span><span class="tag-sm">Express</span><span class="tag-sm">SQLite</span></div>
+                    <button class="btn-details" onclick="event.preventDefault(); openProjectDetails('dibujo-academia'); return false;" aria-label="Ver detalles de DibujoAcademia">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <span>VER DETALLES</span>
+                    </button>
+                </div>
+            </a>
+        </div>
+
+        <div class="progress-group">
+            <div class="progress-label">
+                <span>DATA_STREAM</span>
+                <span id="stream-percentage">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="terminal-box" id="terminal-box">
+            <div class="terminal-head">
+                <span class="term-dots"><i></i><i></i><i></i></span>
+                <span class="term-title">martin@portfolio: ~/proyectos</span>
+                <span class="term-state" id="term-state">ACTIVO</span>
+            </div>
+            <div class="terminal-log" id="terminal-log">
+                <div class="log-line" style="color:#22c55e;">> SISTEMA: Portafolio inicializado.</div>
+                <div class="log-line" style="color:#22c55e;">> Escribí <span class="term-cmd">help</span> o tocá un comando rápido.</div>
+            </div>
+            <div class="terminal-input-row">
+                <span>&gt;</span>
+                <input type="text" id="terminal-input" placeholder="Ingresá comando..." autocomplete="off" spellcheck="false">
+            </div>
+            <div class="terminal-hints" id="terminal-hints">
+                <button type="button" data-cmd="help">help</button>
+                <button type="button" data-cmd="cv">cv</button>
+                <button type="button" data-cmd="proyectos">proyectos</button>
+                <button type="button" data-cmd="skills">skills</button>
+                <button type="button" data-cmd="contact">contact</button>
+                <button type="button" data-cmd="clear">clear</button>
+                <button type="button" data-cmd="exit">exit</button>
+            </div>
+            <div class="terminal-reboot">
+                <span class="reboot-text">// Proceso finalizado. Terminal fuera de línea.</span>
+                <button type="button" class="reboot-btn" onclick="rebootTerminal()">REINICIAR TERMINAL</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3: HABILIDADES -->
+<section id="solution">
+    <div class="section-inner">
+        <span class="tag">// HABILIDADES</span>
+        <h2>Habilidades Técnicas</h2>
+        <p class="desc">
+            Stack tecnológico, entornos de desarrollo y motores gráficos. Niveles de experiencia en constante evolución.
+        </p>
+
+        <div class="progress-group">
+            <div class="progress-label">
+                <span>HTML5 / CSS3 / JavaScript</span>
+                <span>85%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+        <div class="progress-group">
+            <div class="progress-label">
+                <span>PHP / MySQL / SQL Server</span>
+                <span>70%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+        <div class="progress-group">
+            <div class="progress-label">
+                <span>Three.js / Godot / Game Physics</span>
+                <span>45%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="card-grid">
+            <div class="card">
+                <span class="card-tag">SQL</span>
+                <div style="margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.5" opacity="0.5"><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v4c0 1.66 3.58 3 8 3s8-1.34 8-3V7"/><path d="M4 11v4c0 1.66 3.58 3 8 3s8-1.34 8-3v-4"/></svg></div>
+                <h4>SQL Workbench</h4>
+                <p>Modelado y optimización de bases de datos relacionales con consultas SQL Basicas</p>
+            </div>
+            <div class="card">
+                <span class="card-tag">REDES</span>
+                <div style="margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.5" opacity="0.5"><circle cx="12" cy="12" r="3"/><path d="M12 9V3"/><path d="M12 21V15"/><path d="M9 12H3"/><path d="M21 12H15"/></svg></div>
+                <h4>Cisco Packet Tracer</h4>
+                <p>Diseño y simulación de topologías de red, routing y switching.</p>
+            </div>
+            <div class="card">
+                <span class="card-tag">3D</span>
+                <div style="margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.5" opacity="0.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+                <h4>Modelado 3D (Blender)</h4>
+                <p>Creación de assets tridimensionales, texturizado y animación básica.</p>
+            </div>
+            <div class="card">
+                <span class="card-tag">DEV</span>
+                <div style="margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.5" opacity="0.5"><path d="M17 3l4 4-4 4"/><path d="M7 21l-4-4 4-4"/><path d="M11 3l-4 18"/></svg></div>
+                <h4>VS Code · Git · XAMPP</h4>
+                <p>Entorno de desarrollo integrado con control de versiones y servidor local.</p>
+            </div>
+        </div>
+
+        <div class="card-grid" style="margin-top:16px;">
+            <div class="card" style="border-color:rgba(99,102,241,0.15);">
+                <span class="card-tag">VISIÓN</span>
+                <div style="margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#6366f1" stroke-width="1.5" opacity="0.5"><circle cx="16" cy="16" r="10"/><path d="M16 10v12M10 16h12"/><circle cx="16" cy="16" r="3" fill="#6366f1"/></svg></div>
+                <h4>Visión</h4>
+                <p>Diseñar videojuegos 3D de alta fidelidad con mecánicas disruptivas y físicas pulidas para una experiencia inmersiva global.</p>
+            </div>
+            <div class="card" style="border-color:rgba(99,102,241,0.15);">
+                <span class="card-tag">ESTUDIOS</span>
+                <div style="margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#6366f1" stroke-width="1.5" opacity="0.5"><polygon points="16,4 26,12 26,22 16,30 6,22 6,12"/><line x1="16" y1="4" x2="16" y2="30"/><circle cx="16" cy="17" r="3" fill="none"/></svg></div>
+                <h4>Estudios de Videojuegos</h4>
+                <p>Colaboración activa en prototipos rápidos en Godot y Three.js, integrando front-end moderno y físicas robustas.</p>
+            </div>
+            <div class="card" style="border-color:rgba(99,102,241,0.15);">
+                <span class="card-tag">ÁGIL</span>
+                <div style="margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#6366f1" stroke-width="1.5" opacity="0.5"><path d="M6 6h20v14l-6 6H6V6z"/><path d="M11 11h10"/><path d="M11 16h6"/></svg></div>
+                <h4>Desarrollo Ágil</h4>
+                <p>Aportar soluciones lógicas estructuradas, optimización de bases de datos SQL y arquitectura limpia de código.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4: CONTACTO -->
+<section id="systems">
+    <div class="section-inner">
+        <span class="tag">// CONTACTO</span>
+        <h2>Contacto & CV</h2>
+        <p class="desc">
+            Canales de comunicación directa. Perfil profesional completo con trayectoria académica y certificaciones técnicas.
+        </p>
+
+        <div class="contact-grid">
+            <div class="card">
+                <span class="card-tag">CREADOR / DESARROLLADOR</span>
+                <h4>Martín Piza Cardozo</h4>
+                <p style="font-size:0.75rem;color:var(--text-dim);">martinleonelpizacardozo@gmail.com</p>
+            </div>
+            <div class="card">
+                <span class="card-tag">REDES / CANALES</span>
+                <h4>Social Links</h4>
+                <p style="font-size:0.72rem;color:var(--text-dim);margin-bottom:10px;">Conectá conmigo en las plataformas</p>
+                <div class="social-row">
+                    <a href="https://www.linkedin.com/in/mart%C3%ADn-leonel-piza-cardozo/" target="_blank" class="social-link" style="color:#6366f1;border-color:rgba(99,102,241,0.15);"><svg width="12" height="12" viewBox="0 0 24 24" fill="#6366f1"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg> LinkedIn</a>
+                    <a href="https://github.com/martinpizacardozoleonel" target="_blank" class="social-link" style="color:#e4e4ed;border-color:rgba(228,228,237,0.15);"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e4e4ed"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>
+                    <a href="mailto:martinleonelpizacardozo@gmail.com" target="_blank" class="social-link" style="color:#f59e0b;border-color:rgba(245,158,11,0.15);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 4l10 8 10-8"/></svg> Email</a>
+                    <a href="https://wa.me/541151400610" target="_blank" class="social-link" style="color:#22c55e;border-color:rgba(34,197,94,0.15);"><svg width="12" height="12" viewBox="0 0 24 24" fill="#22c55e"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
+                    <a href="https://instagram.com/chico_m.o.d.e.l" target="_blank" class="social-link" style="color:#ec4899;border-color:rgba(236,72,153,0.15);"><svg width="12" height="12" viewBox="0 0 24 24" fill="#ec4899"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg> Instagram</a>
+                    <a href="https://discord.com/users/el_piza_cracks" target="_blank" class="social-link" style="color:#5865f2;border-color:rgba(88,101,242,0.15);"><svg width="12" height="12" viewBox="0 0 24 24" fill="#5865f2"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg> Discord</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-box">
+            <div class="status-row">
+                <span class="lbl">ESTADO_NÚCLEO:</span>
+                <span id="core-status-text" style="color:#22c55e;font-weight:600;">OPERATIVO</span>
+            </div>
+            <div style="display:flex;justify-content:center;">
+                <button class="btn btn-danger" onclick="location.href='cv.html'">ABRIR CV COMPLETO</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="hero-3d.js"></script>
+<script src="sections-3d.js"></script>
+<script src="code-effects.js"></script>
+<script src="main.js"></script>
+
+<!-- Project Details Feature Scripts -->
+<script src="js/content-sanitizer.js"></script>
+<script src="js/projects-inline-data.js"></script>
+<script src="js/data-loader.js"></script>
+<script src="js/carousel.js"></script>
+<script src="js/project-renderer.js"></script>
+<script src="js/accessibility-manager.js"></script>
+<script src="js/project-details.js"></script>
+
+<script>
+(function () {
+    function restoreCVPosition() {
+        var el = document.getElementById('systems');
+        if (!el) return;
+        var top = el.getBoundingClientRect().top + window.pageYOffset - 72;
+        window.scrollTo({ top: top, behavior: 'instant' });
+    }
+
+    window.addEventListener('pageshow', function () {
+        if (!localStorage.getItem('cvBack')) return;
+        localStorage.removeItem('cvBack');
+        restoreCVPosition();
+        requestAnimationFrame(restoreCVPosition);
+        setTimeout(restoreCVPosition, 80);
+        setTimeout(restoreCVPosition, 320);
+    });
+})();
+</script>
+
+<script>
+const LANGS = [
+    {code:'af',name:'Afrikáans'},{code:'sq',name:'Albanés'},{code:'am',name:'Amhárico'},
+    {code:'ar',name:'Árabe'},{code:'hy',name:'Armenio'},{code:'az',name:'Azerbaiyano'},
+    {code:'eu',name:'Euskera'},{code:'be',name:'Bielorruso'},{code:'bn',name:'Bengalí'},
+    {code:'bs',name:'Bosnio'},{code:'bg',name:'Búlgaro'},{code:'ca',name:'Catalán'},
+    {code:'zh',name:'Chino (Simplificado)'},{code:'hr',name:'Croata'},{code:'cs',name:'Checo'},
+    {code:'da',name:'Danés'},{code:'nl',name:'Holandés'},{code:'en',name:'Inglés'},
+    {code:'et',name:'Estonio'},{code:'fi',name:'Finlandés'},{code:'fr',name:'Francés'},
+    {code:'gl',name:'Gallego'},{code:'ka',name:'Georgiano'},{code:'de',name:'Alemán'},
+    {code:'el',name:'Griego'},{code:'gu',name:'Gujarati'},{code:'ht',name:'Criollo haitiano'},
+    {code:'he',name:'Hebreo'},{code:'hi',name:'Hindi'},{code:'hu',name:'Húngaro'},
+    {code:'is',name:'Islandés'},{code:'id',name:'Indonesio'},{code:'ga',name:'Irlandés'},
+    {code:'it',name:'Italiano'},{code:'ja',name:'Japonés'},{code:'kn',name:'Kannada'},
+    {code:'kk',name:'Kazajo'},{code:'ko',name:'Coreano'},{code:'lv',name:'Letón'},
+    {code:'lt',name:'Lituano'},{code:'mk',name:'Macedonio'},{code:'ms',name:'Malayo'},
+    {code:'ml',name:'Malayalam'},{code:'mt',name:'Maltés'},{code:'mr',name:'Marathi'},
+    {code:'mn',name:'Mongol'},{code:'ne',name:'Nepalés'},{code:'no',name:'Noruego'},
+    {code:'fa',name:'Persa'},{code:'pl',name:'Polaco'},{code:'pt',name:'Portugués'},
+    {code:'pa',name:'Punjabi'},{code:'ro',name:'Rumano'},{code:'ru',name:'Ruso'},
+    {code:'sr',name:'Serbio'},{code:'sk',name:'Eslovaco'},{code:'sl',name:'Esloveno'},
+    {code:'so',name:'Somalí'},{code:'es',name:'Español'},{code:'sw',name:'Suajili'},
+    {code:'sv',name:'Sueco'},{code:'tl',name:'Filipino'},{code:'ta',name:'Tamil'},
+    {code:'te',name:'Telugu'},{code:'th',name:'Tailandés'},{code:'tr',name:'Turco'},
+    {code:'uk',name:'Ucraniano'},{code:'ur',name:'Urdu'},{code:'uz',name:'Uzbeko'},
+    {code:'vi',name:'Vietnamita'},{code:'cy',name:'Galés'},{code:'yi',name:'Yídish'},
+    {code:'yo',name:'Yoruba'},{code:'zu',name:'Zulú'}
+];
+
+let selectedLangCode = localStorage.getItem('portfolio-lang') || 'es';
+let filteredLangs = [...LANGS];
+
+let originalTexts = null;
+let originalAttributes = null;
+
+function collectTexts() {
+    if (originalTexts) return;
+    originalTexts = [];
+    originalAttributes = [];
+
+    const roots = [
+        document.querySelector('nav'),
+        document.querySelector('main'),
+        document.getElementById('lang-modal')
+    ].filter(Boolean);
+
+    roots.forEach(root => {
+        const walker = document.createTreeWalker(
+            root,
+            NodeFilter.SHOW_TEXT,
+            { acceptNode: node => node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT }
+        );
+        let node;
+        while ((node = walker.nextNode())) {
+            originalTexts.push({ node, text: node.nodeValue });
+        }
+
+        root.querySelectorAll('[title], [placeholder], [alt], [aria-label]').forEach(element => {
+            ['title', 'placeholder', 'alt', 'aria-label'].forEach(attribute => {
+                if (element.hasAttribute(attribute)) {
+                    originalAttributes.push({
+                        element,
+                        attribute,
+                        text: element.getAttribute(attribute)
+                    });
+                }
+            });
+        });
+    });
+}
+
+function restoreOriginal() {
+    if (!originalTexts) return;
+    originalTexts.forEach(({ node, text }) => { node.nodeValue = text; });
+    originalAttributes.forEach(({ element, attribute, text }) => {
+        element.setAttribute(attribute, text);
+    });
+    document.documentElement.lang = 'es';
+}
+
+async function translateText(text, targetLang) {
+    const cacheKey = `portfolio-translation:${targetLang}:${text}`;
+    const cached = sessionStorage.getItem(cacheKey);
+    if (cached) return cached;
+
+    let translated = text;
+    try {
+        const googleUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=' +
+            encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text);
+        const response = await fetch(googleUrl);
+        if (!response.ok) throw new Error('Google translation failed');
+        const data = await response.json();
+        translated = Array.isArray(data[0])
+            ? data[0].map(part => part[0] || '').join('')
+            : text;
+    } catch {
+        try {
+            const memoryUrl = 'https://api.mymemory.translated.net/get?q=' +
+                encodeURIComponent(text) + '&langpair=es|' + encodeURIComponent(targetLang);
+            const response = await fetch(memoryUrl);
+            if (!response.ok) throw new Error('MyMemory translation failed');
+            const data = await response.json();
+            translated = data.responseData?.translatedText || text;
+        } catch {
+            translated = text;
+        }
+    }
+
+    sessionStorage.setItem(cacheKey, translated);
+    return translated;
+}
+
+async function applyLang() {
+    closeLangModal();
+    document.getElementById('lang-current').textContent = selectedLangCode.toUpperCase();
+    collectTexts();
+
+    if (selectedLangCode === 'es') {
+        restoreOriginal();
+        localStorage.setItem('portfolio-lang', 'es');
+        return;
+    }
+
+    const btn = document.getElementById('lang-btn');
+    btn.style.opacity = '0.5';
+    btn.style.pointerEvents = 'none';
+
+    try {
+        const textValues = [
+            ...new Set([
+                ...originalTexts.map(({ text }) => text),
+                ...originalAttributes.map(({ text }) => text)
+            ].filter(text => text.length > 0 && text.length < 1000))
+        ];
+        const translationMap = new Map();
+
+        for (const text of textValues) {
+            translationMap.set(text, await translateText(text, selectedLangCode));
+        }
+
+        originalTexts.forEach(({ node, text }) => {
+            node.nodeValue = translationMap.get(text) || text;
+        });
+        originalAttributes.forEach(({ element, attribute, text }) => {
+            element.setAttribute(attribute, translationMap.get(text) || text);
+        });
+
+        document.documentElement.lang = selectedLangCode;
+        localStorage.setItem('portfolio-lang', selectedLangCode);
+    } finally {
+        btn.style.opacity = '';
+        btn.style.pointerEvents = '';
+    }
+}
+
+function renderLangList(list) {
+    const container = document.getElementById('lang-list');
+    container.innerHTML = list.map(l =>
+        `<div class="lang-item${l.code === selectedLangCode ? ' selected' : ''}" onclick="selectLang('${l.code}')">
+            <span class="lang-code">${l.code.toUpperCase()}</span>
+            <span>${l.name}</span>
+        </div>`
+    ).join('');
+}
+
+function filterLangs(q) {
+    filteredLangs = q
+        ? LANGS.filter(l => l.name.toLowerCase().includes(q.toLowerCase()) || l.code.toLowerCase().includes(q.toLowerCase()))
+        : [...LANGS];
+    renderLangList(filteredLangs);
+}
+
+function selectLang(code) {
+    selectedLangCode = code;
+    renderLangList(filteredLangs);
+    document.getElementById('lang-list').querySelector('.selected')?.scrollIntoView({ block: 'nearest' });
+}
+
+function openLangModal() {
+    document.getElementById('lang-search').value = '';
+    filteredLangs = [...LANGS];
+    renderLangList(LANGS);
+    const modal = document.getElementById('lang-modal');
+    modal.hidden = false;
+    modal.classList.add('open');
+    setTimeout(() => {
+        document.getElementById('lang-search').focus();
+        document.getElementById('lang-list').querySelector('.selected')?.scrollIntoView({ block: 'center' });
+    }, 100);
+}
+
+function closeLangModal() {
+    const modal = document.getElementById('lang-modal');
+    modal.classList.remove('open');
+    modal.hidden = true;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('lang-current').textContent = selectedLangCode.toUpperCase();
+    if (selectedLangCode !== 'es') {
+        applyLang();
+    }
+});
+</script>
+<style>
+#lang-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(8,8,14,0.88);
+    border: 1px solid rgba(99,102,241,0.25);
+    border-radius: 10px;
+    color: rgba(228,228,237,0.75);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4px;
+    padding: 8px 14px;
+    cursor: pointer;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+#lang-btn:hover {
+    border-color: rgba(99,102,241,0.5);
+    box-shadow: 0 4px 24px rgba(99,102,241,0.15);
+    color: var(--text);
+}
+
+#lang-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+}
+#lang-modal.open { display: flex; }
+
+.lang-modal-box {
+    background: rgba(12,12,22,0.98);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 14px;
+    width: 360px;
+    max-width: 92vw;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(99,102,241,0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.lang-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent-2);
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.lang-modal-header button {
+    background: none;
+    border: none;
+    color: rgba(228,228,237,0.4);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: color 0.2s;
+}
+.lang-modal-header button:hover { color: #ef4444; }
+
+#lang-search {
+    margin: 12px 14px 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+#lang-search:focus { border-color: rgba(99,102,241,0.4); }
+#lang-search::placeholder { color: rgba(228,228,237,0.25); }
+
+.lang-list {
+    overflow-y: auto;
+    max-height: 280px;
+    padding: 4px 8px;
+}
+.lang-list::-webkit-scrollbar { width: 4px; }
+.lang-list::-webkit-scrollbar-track { background: transparent; }
+.lang-list::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.2); border-radius: 2px; }
+
+.lang-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: rgba(228,228,237,0.65);
+    transition: background 0.15s, color 0.15s;
+}
+.lang-item:hover { background: rgba(99,102,241,0.08); color: var(--text); }
+.lang-item.selected {
+    background: rgba(99,102,241,0.12);
+    color: var(--text);
+    border: 1px solid rgba(99,102,241,0.2);
+}
+.lang-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent-2);
+    min-width: 36px;
+    opacity: 0.8;
+}
+
+.lang-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 14px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+</style>
+
+</body>
+</html>

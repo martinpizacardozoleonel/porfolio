@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae | Martín Piza</title>
+    <link rel="icon" type="image/svg+xml" href="IMG/favicon.svg">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Orbitron:wght@500;700&family=Fira+Code:wght@400;500&display=swap');
+        :root {
+            --bg-deep: #020617;
+            --bg-card: rgba(15, 23, 42, 0.7);
+            --cyber-blue: #38bdf8;
+            --neon-purple: #a855f7;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.5;
+            padding: 30px;
+        }
+        .cv-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .header-info h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #fff, var(--cyber-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-info h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--cyber-blue);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .contact-details {
+            margin-left: auto;
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .contact-details p { margin-bottom: 4px; }
+        .contact-details a { color: var(--cyber-blue); text-decoration: none; }
+        .cv-photo {
+            display: none;
+            width: 150px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        body.with-photo .cv-photo { display: block; }
+        section { margin-bottom: 25px; }
+        section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--neon-purple);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        p.about-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-align: justify;
+            margin-bottom: 12px;
+        }
+        .edu-item, .exp-item { margin-bottom: 15px; }
+        .item-title {
+            display: flex; justify-content: space-between;
+            font-weight: 700; font-size: 0.95rem; color: var(--text-primary);
+        }
+        .item-subtitle {
+            display: flex; justify-content: space-between;
+            font-size: 0.85rem; color: var(--cyber-blue); margin-bottom: 5px;
+        }
+        .item-description { color: var(--text-secondary); font-size: 0.85rem; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .skills-category h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            border-left: 2px solid var(--cyber-blue);
+            padding-left: 8px;
+        }
+        .skills-category p { color: var(--text-secondary); font-size: 0.85rem; }
+        .actions {
+            display: flex; justify-content: center;
+            margin-top: 30px; gap: 15px;
+        }
+        .btn {
+            background: rgba(168,85,247,0.1);
+            border: 1px solid var(--neon-purple);
+            color: var(--text-primary);
+            padding: 10px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: var(--neon-purple);
+            box-shadow: 0 0 15px rgba(168,85,247,0.3);
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .close-btn:hover {
+            background: var(--neon-purple);
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 15px rgba(168,85,247,0.3);
+        }
+        @media print {
+            body { background:#fff; color:#000; padding:0; }
+            .cv-container { box-shadow:none; border:none; background:#fff; padding:0; }
+            section h3 { color:#6b21a8; border-bottom:1.5px solid #ccc; }
+            .item-subtitle { color:#2563eb; }
+            .contact-details p, .item-description, p.about-text, .skills-category p { color:#333; }
+            .actions { display:none; }
+            .close-btn { display:none !important; }
+            .cv-photo { display:none !important; }
+            body.with-photo .cv-photo { display:block !important; }
+            .header-info h1 { background:none; -webkit-text-fill-color:initial; color:#000; }
+        }
+        @media (max-width:600px) {
+            header { flex-direction:column; align-items:flex-start; }
+            .contact-details { text-align:left; }
+            .cv-container { padding:20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+    <button class="close-btn" onclick="localStorage.setItem('cvBack','1');window.location.href='index.html'" title="Volver al portfolio">✕</button>
+        <header>
+            <img class="cv-photo" src="IMG/IMG-20251022-WA0075.jpg" alt="Foto de perfil de Martín Piza">
+            <div class="header-info">
+                <h1>Martín Piza Cardozo</h1>
+                <h2>Técnico en Programación</h2>
+            </div>
+            <div class="contact-details">
+                <p>Berazategui, Buenos Aires, Argentina</p>
+                <p><a href="mailto:martinleonelpizacardozo@gmail.com">martinleonelpizacardozo@gmail.com</a></p>
+                <p>+54 11 5140-0610</p>
+                <p><a href="https://github.com/martinpizacardozoleonel" target="_blank">github.com/martinpizacardozoleonel</a></p>
+            </div>
+        </header>
+
+        <section>
+            <h3>Sobre Mí</h3>
+            <p class="about-text">
+                Estudiante del último año de escuela secundaria técnica con sólida formación en programación orientada a objetos, bases de datos SQL y lógica de sistemas. Apasionado por la interactividad 3D y el desarrollo de mecánicas avanzadas de videojuegos utilizando Godot Engine y Three.js. Proactivo, autodidacta y enfocado en la creación de videojuegos independientes innovadores.
+            </p>
+        </section>
+
+        <section>
+            <h3>Educación Académica</h3>
+            <div class="edu-item">
+                <div class="item-title">
+                    <span>Técnico en Programación / Ciclo Técnico Superior</span>
+                    <span>2020 - Presente</span>
+                </div>
+                <div class="item-subtitle">
+                    <span>E.E.S.T N°5</span>
+                    <span>Berazategui, Bs. As.</span>
+                </div>
+                <p class="item-description">
+                    Formación intensiva de 7 años. Especialización en análisis lógico de sistemas, estructuras de bases de datos, redes Cisco Packet Tracer, paradigmas estructurados y orientados a objetos. Actualmente cursando el último año realizando Prácticas Profesionalizantes.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h3>Formación Complementaria</h3>
+            <div class="edu-item">
+                <div class="item-title">
+                    <span>Introducción a la IA</span>
+                    <span>En curso</span>
+                </div>
+                <div class="item-subtitle">
+                    <span>Autodidacta</span>
+                    <span>Curso conceptual</span>
+                </div>
+                <p class="item-description">
+                    Estudio autodidacta sobre los fundamentos de la inteligencia artificial: qué es la IA y análisis de sus principales tipos — IA personal, IA del hogar y chatbots.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h3>Proyectos & Investigación</h3>
+            <div class="exp-item">
+                <div class="item-title">
+                    <span>Sistema de Gestión Escolar Interactiva</span>
+                    <span>PHP & MySQL</span>
+                </div>
+                <p class="item-description">
+                    Diseño y desarrollo de una aplicación web para administración de matrículas escolares, alumnos y reportes de calificaciones, aplicando arquitectura cliente-servidor y consultas SQL optimizadas.
+                </p>
+            </div>
+            <div class="exp-item" style="margin-top:10px;">
+                <div class="item-title">
+                    <span>Investigación Gráfica 3D</span>
+                    <span>Three.js & WebGL</span>
+                </div>
+                <p class="item-description">
+                    Estudio de renderizado tridimensional nativo en navegadores. Creación de simulaciones interactivas, iluminación dinámica de escenas y controles orbitales de cámara.
+                </p>
+            </div>
+            <div class="exp-item" style="margin-top:10px;">
+                <div class="item-title">
+                    <span>Prototipado en Motores de Videojuegos</span>
+                    <span>Godot Engine / GDScript</span>
+                </div>
+                <p class="item-description">
+                    Diseño experimental de físicas 3D, animación de personajes, colisiones y algoritmos lógicos para mecánicas activas de juego.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h3>Habilidades Técnicas</h3>
+            <div class="skills-grid">
+                <div class="skills-category">
+                    <h4>Lenguajes & Frontend</h4>
+                    <p>HTML5, CSS3, JavaScript, PHP, SQL</p>
+                </div>
+                <div class="skills-category">
+                    <h4>Bases de Datos & Servidores</h4>
+                    <p>MySQL, SQL Workbench, XAMPP</p>
+                </div>
+                <div class="skills-category">
+                    <h4>Motores & Gráficos 3D</h4>
+                    <p>Godot Engine, Three.js, Blender</p>
+                </div>
+                <div class="skills-category">
+                    <h4>Redes & Entornos</h4>
+                    <p>Cisco Packet Tracer, VS Code, Git, GitHub</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="actions">
+            <button class="btn" onclick="downloadCV(false)">Descargar CV sin foto (PDF)</button>
+            <button class="btn" onclick="downloadCV(true)">Descargar CV con foto (PDF)</button>
+        </div>
+    </div>
+    <script>
+        function downloadCV(withPhoto) {
+            document.body.classList.toggle('with-photo', withPhoto);
+            setTimeout(function () { window.print(); }, 50);
+        }
+    </script>
+</body>
+</html>
